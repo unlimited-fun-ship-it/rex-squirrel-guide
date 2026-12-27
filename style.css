@@ -572,3 +572,19 @@ th { background: var(--table-header); }
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+/* ---------- More from this author (curated, offline) ---------- */
+.more-works {
+  max-width: 1000px;
+  margin: 42px auto 28px;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border, #dddddd);
+  color: var(--muted, #666666);
+  font-size: 0.92rem;
+}
+.more-works h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--text-strong, #2c3e50); }
+.more-works p { margin: 0 0 10px; }
+.more-works ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 18px; }
+.more-works li { line-height: 1.45; }
+.more-works a { color: var(--rex-blue, #3498db); font-weight: 600; }
+.more-works .more-works-all a { display: inline-block; margin-top: 2px; }

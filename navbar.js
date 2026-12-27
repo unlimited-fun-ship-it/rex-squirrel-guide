@@ -121,6 +121,53 @@
     }, { passive: true });
   }
 
+  // ---------- More works footer (curated, hardcoded, offline) ----------
+
+  var moreWorks = [
+    { name: 'squirrel-api-documentation', url: 'https://github.com/unlimited-fun-ship-it/squirrel-api-documentation', desc: 'Squirrel/Quirrel API documentation parser.' },
+    { name: 'totalwar-script-converter', url: 'https://github.com/unlimited-fun-ship-it/totalwar-script-converter', desc: 'Converter from classic Total War/REX campaign scripts to Squirrel.' },
+    { name: 'rex-m2ex-testing-hub', url: 'https://github.com/unlimited-fun-ship-it/rex-m2ex-testing-hub', desc: 'Testing framework, build matrix and evidence forms.' },
+    { name: 'm2tw-build-tool', url: 'https://github.com/unlimited-fun-ship-it/m2tw-build-tool', desc: 'Build pipeline, launcher and Build Manager GUI for REX/M2EX.' },
+    { name: 'rex-m2ex-save-editor', url: 'https://github.com/unlimited-fun-ship-it/rex-m2ex-save-editor', desc: 'Standalone campaign save editor for REX and M2EX.' },
+    { name: 'rex-m2ex-menu-campaign-battle-ui-editor', url: 'https://github.com/unlimited-fun-ship-it/rex-m2ex-menu-campaign-battle-ui-editor', desc: 'Menu, campaign and battle UI editor for REX/M2EX.' }
+  ];
+
+  function buildMoreWorks() {
+    var section = document.createElement('section');
+    section.className = 'more-works';
+    section.setAttribute('aria-label', 'More works by the author');
+    var heading = document.createElement('h2');
+    heading.textContent = 'More from this author';
+    section.appendChild(heading);
+    var intro = document.createElement('p');
+    intro.textContent = 'Other unofficial REX/M2EX tools and guides. This list is hardcoded and makes no network request.';
+    section.appendChild(intro);
+    var list = document.createElement('ul');
+    for (var i = 0; i < moreWorks.length; i++) {
+      var item = moreWorks[i];
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = item.url;
+      a.textContent = item.name;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(' — ' + item.desc));
+      list.appendChild(li);
+    }
+    section.appendChild(list);
+    var all = document.createElement('p');
+    all.className = 'more-works-all';
+    var allLink = document.createElement('a');
+    allLink.href = 'https://github.com/unlimited-fun-ship-it?tab=repositories';
+    allLink.textContent = 'See all my public projects →';
+    allLink.target = '_blank';
+    allLink.rel = 'noopener noreferrer';
+    all.appendChild(allLink);
+    section.appendChild(all);
+    document.body.appendChild(section);
+  }
+
   // ---------- Entry point ----------
 
   function init() {
@@ -129,6 +176,7 @@
     } else {
       buildNavbar();
     }
+    buildMoreWorks();
   }
 
   if (document.readyState === 'loading') {
